@@ -1,0 +1,109 @@
+﻿<Window x:Class="GalerijaSlika.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GalerijaSlika"
+        mc:Ignorable="d"
+        Height="500" Width="800"
+        WindowStyle="None"
+        Background="Transparent"
+        AllowsTransparency="True"
+        Title="Galerija slika" OpacityMask="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}" Icon="Paleta.png" Cursor="Arrow">
+    <Border Background="#621F7B" CornerRadius="20">
+        <Grid RenderTransformOrigin="0.608,0.485">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="75"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Galerija slika" VerticalAlignment="Center" HorizontalAlignment="Left"
+                       Foreground="Lavender" FontSize="22" Margin="22,25,0,23.2" FontFamily="Segui"/>
+            <Border Grid.Row="1" Background="#430C56" CornerRadius="0 50 0 30">
+                <StackPanel>
+                    <RadioButton Content=""
+                             Height="50"
+                             IsEnabled="False"
+                             Foreground="White"
+                             FontSize="20"
+                             Style="{StaticResource MenuButtonTheme}"/>
+                    <RadioButton x:Name="btnDodaj" Content="Dodaj"
+                             Height="50"
+                             Foreground="Lavender"
+                             FontSize="20"
+                             Style="{StaticResource MenuButtonTheme}"
+                             Click="btnDodaj_Click" FontFamily="Verdana" FontWeight="Bold" Cursor="Hand"/>
+                    <RadioButton x:Name="btnIzmeni" Content="Izmeni"
+                             Height="50"
+                             Foreground="Lavender"
+                             FontSize="20"
+                             Style="{StaticResource MenuButtonTheme}"
+                             Click="btnIzmeni_Click" FontFamily="Verdana" FontWeight="Bold" Cursor="Hand"/>
+                    <RadioButton x:Name="btnObrisi" Content="Obriši"
+                             Height="50"
+                             Foreground="Lavender"
+                             FontSize="20"
+                             Style="{StaticResource MenuButtonTheme}"
+                             Click="btnObrisi_Click" FontFamily="Verdana" FontWeight="Bold" Cursor="Hand" BorderBrush="{x:Null}"/>
+                </StackPanel>
+            </Border>
+            <StackPanel HorizontalAlignment="Center" Height="31" VerticalAlignment="Center" Width="600" Orientation="Horizontal" Margin="199,1.8,1,392" Grid.Row="1" Grid.ColumnSpan="2">
+                <Button x:Name="btnKorisnici" Content="Korisnici" HorizontalAlignment="Left" Height="30"  VerticalAlignment="Top" Width="75" Click="btnKorisnici_Click" Background="Plum" Foreground="#430C56" Cursor="Hand" BorderBrush="{x:Null}" FontFamily="Verdana"/>
+                <Button x:Name="btnIzlozbe" Content="Izložbe" HorizontalAlignment="Left" Height="30"  VerticalAlignment="Top" Width="75" Click="btnIzlozbe_Click" Background="Plum" Foreground="#430C56" Cursor="Hand" BorderBrush="{x:Null}" FontFamily="Verdana"/>
+                <Button x:Name="btnSlike" Content="Slike" HorizontalAlignment="Left" Height="30"  VerticalAlignment="Top" Width="75" Click="btnSlike_Click" Background="Plum" Foreground="#430C56"  Cursor="Hand" BorderBrush="{x:Null}" FontFamily="Verdana"/>
+                <Button x:Name="btnAutori" Content="Autori" HorizontalAlignment="Left" Height="30"  VerticalAlignment="Top" Width="75" Click="btnAutori_Click" Background="Plum" Foreground="#430C56"  Cursor="Hand" BorderBrush="{x:Null}" FontFamily="Verdana"/>
+                <Button x:Name="btnStilovi" Content="Stilovi" HorizontalAlignment="Left" Height="30"  VerticalAlignment="Top" Width="75" Click="btnStilovi_Click" Background="Plum" Foreground="#430C56"  Cursor="Hand" BorderBrush="{x:Null}" FontFamily="Verdana"/>
+                <Button x:Name="btnTehnike" Content="Tehnike" HorizontalAlignment="Left" Height="30"  VerticalAlignment="Top" Width="75" Click="btnTehnike_Click" Background="Plum" Foreground="#430C56"  FontFamily="Verdana" Cursor="Hand" BorderBrush="{x:Null}"/>
+                <Button x:Name="btnUlaznice" Content="Ulaznice" HorizontalAlignment="Left" Height="30"  VerticalAlignment="Top" Width="75" Click="btnUlaznice_Click" Background="Plum" Foreground="#430C56"  Cursor="Hand" BorderBrush="{x:Null}" FontFamily="Verdana"/>
+                <Button x:Name="btnPosetioci" Content="Posetioci" HorizontalAlignment="Left" Height="30"  VerticalAlignment="Top" Width="75" Click="btnPosetioci_Click" Background="Plum" Foreground="#430C56"  Cursor="Hand" BorderBrush="{x:Null}" FontFamily="Verdana"/>
+            </StackPanel>
+
+            <DataGrid x:Name="dataGridCentralni" HorizontalAlignment="Center" Height="auto" VerticalAlignment="Center" Width="auto" IsReadOnly="True" CanUserAddRows="False" Background="Snow" FontStyle="Italic" RowBackground="Plum" AlternatingRowBackground="AliceBlue" SelectionUnit="FullRow" SelectionMode="Single" BorderBrush="Black" BorderThickness="1" Grid.Column="1" Margin="65,76.8,81,80" Grid.Row="1"/>
+
+            <Image Source="Paleta.png" HorizontalAlignment="Left" Height="45" Margin="146,14,0,0" VerticalAlignment="Top" Width="47" RenderTransformOrigin="0.052,-0.102"/>
+
+            <Button x:Name="Close" BorderBrush="Transparent" HorizontalAlignment="Left" Margin="557,4,0,0" VerticalAlignment="Top" Width="35" Height="35" Click="Close_Click" Grid.Column="1" Cursor="Hand">
+                <Button.Background>
+                    <ImageBrush ImageSource="close.png"/>
+                </Button.Background>
+            </Button>
+            <Button x:Name="Resize" BorderBrush="Transparent" Content="" Grid.Column="1" HorizontalAlignment="Left" Margin="529,6,0,0" VerticalAlignment="Top" Width="30" Height="30" Click="Resize_Click">
+                <Button.Background>
+                    <ImageBrush ImageSource="resize.png"/>
+                </Button.Background>
+            </Button>
+            <Button BorderBrush="Transparent" x:Name="Minimize" Content="" Grid.Column="1" HorizontalAlignment="Left" Margin="499,14,0,0" VerticalAlignment="Top" Width="30" Height="20" Click="Minimize_Click">
+                <Button.Background>
+                    <ImageBrush ImageSource="minimize.png"/>
+                </Button.Background>
+            </Button>
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Left" Background="#430C56" Height="600" Margin="300,-193,0,0" VerticalAlignment="Top" Width="4" RenderTransformOrigin="0.5,0.5" Grid.RowSpan="2">
+                <GridSplitter.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform/>
+                        <SkewTransform/>
+                        <RotateTransform Angle="90"/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </GridSplitter.RenderTransform>
+            </GridSplitter>
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="#430C56" Height="600" Margin="298,-225,298,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Grid.RowSpan="2">
+                <GridSplitter.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform/>
+                        <SkewTransform/>
+                        <RotateTransform Angle="90"/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </GridSplitter.RenderTransform>
+            </GridSplitter>
+
+
+        </Grid>
+    </Border>
+
+</Window>
+    
